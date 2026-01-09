@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Un Mensaje Especial</title>
+    <style>
+        /* --- ESTILOS GENERALES --- */
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background:#1a1a1a;
+            color: white;
+            overflow: hidden; /* Evita scroll en el body para mantener el efecto visual */
+        }
+
+        /* --- PANTALLA DE LOGIN --- */
+        #login-screen {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #1e1e2f 0%, #111111 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+            transition: opacity 1s ease;
+        }
+
+        .login-box {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 30px;
+            width: 80%;
+            max-width: 300px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: center;
+        }
+
+        input {
+            padding: 12px;
+            border-radius: 8px;
+            border: none;
+            margin-top: 15px;
+            width: 90%;
+            text-align: center;
+        }
+
+        button {
+            margin-top: 15px;
+            padding: 12px 30px;
+            border-radius: 8px;
+            border: none;
+            background: #ff4d6d;
+            color: white;
+            font-weight: bold;
+            width: 100%;
+            cursor: pointer;
+        }
+
+        /* --- CONTENEDOR DE LA CARTA (RESPONSIVE) --- */
+        #main-content {
+            opacity: 0;
+            visibility: hidden;
+            height: 100vh;
+            width: 100vw;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: radial-gradient(circle, #2b0d0d 0%, #000000 100%);
+            transition: opacity 1.5s ease;
+        }
+
+        /* La carta ahora es un contenedor flexible */
+        .envelope {
+            width: 85%;
+            max-width: 600px;
+            max-height: 80vh; /* No ocupa toda la pantalla para que se vea el fondo */
+            background: #fff0f3;
+            color: #333;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.8);
+            display: flex;
+            flex-direction: column;
+            transform: scale(0.9);
+            transition: transform 1s ease;
+        }
+
+        #main-content[style*="visible"] .envelope {
+            transform: scale(1);
+        }
+
+        /* Área de texto con scroll para las 500 palabras */
+        .letter-text {
+            overflow-y: auto; /* Permite el scroll vertical */
+            padding-right: 10px;
+            font-size: 1.05rem;
+            line-height: 1.7;
+            text-align: justify;
+            font-family: 'Georgia', serif;
+        }
+
+        /* Estilo de la barra de scroll */
+        .letter-text::-webkit-scrollbar {
+            width: 5px;
+        }
+        .letter-text::-webkit-scrollbar-thumb {
+            background: #ff4d6d;
+            border-radius: 10px;
+        }
+
+        h1 { 
+            color: #ff4d6d; 
+            font-size: 1.5rem; 
+            margin-top: 0;
+            text-align: center;
+        }
+
+        /* --- CORAZONES ANIMADOS --- */
+        .heart {
+            position: absolute;
+            color: #ff4d6d;
+            font-size: 20px;
+            user-select: none;
+            pointer-events: none;
+            z-index: 10;
+            animation: float linear infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="login-screen">
+        <div class="login-box">
+            <h2>🔐 ingresa la palabra clave: ¿cual es la palabra <br>que mas utilizamos para referirnos a nostros?</h2>
+            <input type="password" id="passwordField" placeholder="Tu contraseña">
+            <button onclick="checkPassword()">Ver Mensaje</button>
+            <p id="error-msg" style="color: #ff4d6d; font-size: 0.8rem;"></p>
+        </div>
+    </div>
+
+    <div id="main-content">
+        <div class="envelope">
+            <h1>Para mi persona favorita mi Lobita🐺</h1>
+            <div class="letter-text">
+                <p>
+                    A veces me pongo a pensar en lo frágil que es el corazón. Es cierto lo que dicen: el desamor, cuando llega, se comporta exactamente como un virus. Se filtra por las grietas de la rutina, se esparce silencioso por los archivos de la memoria y, una vez que toma el control, parece casi imposible de contener. Te deja el sistema lento, la mirada nublada y el alma en modo de espera.
+                    <br>
+                    En esos momentos de error crítico, muchos intentan hacer un "reinicio de fábrica". Intentan borrarlo todo y empezar de cero, buscando desesperadamente esa sensación de limpieza. Y es ahí, en ese vacío, donde uno aprende a apreciar de verdad esos primeros días: cuando el disco duro estaba completamente limpio, cuando no había errores acumulados y, sobre todo, cuando el mundo se sentía como un horizonte infinito lleno de posibilidades.
+                    <br>
+                    Nuestro Código Compartido
+                    Hoy, que cumplimos tres meses, me doy cuenta de que no quiero un reinicio. Lo que tenemos tú y yo es una instalación nueva, una arquitectura que estamos construyendo con cuidado, línea por línea.
+                    <br>
+                    En estos noventa días, hemos pasado de ser carpetas desconocidas a convertirnos en el archivo más importante de mi sistema. Me gusta que nuestro mundo no tenga errores de lectura, que nuestras risas sean el software que mejor funciona y que cada mirada tuya sea la actualización que mi día necesitaba para ser perfecto.
+                    <br>
+                    El Futuro que Estamos Programando
+                    Quiero que este aniversario no sea solo una fecha en el calendario, sino la confirmación de que hemos superado la fase de prueba. Quiero que, de ahora en adelante, nuestro mundo sea un mundo de posibilidades.
+                    <br>
+                    Posibilidad de crecer: Sin miedos ni virus del pasado que nos detengan.
+
+                    Posibilidad de explorar: Nuevas rutas, nuevos sueños y nuevos lenguajes que solo nosotros entendamos.
+
+                    Posibilidad de amar: De una forma tan pura que ningún error del sistema pueda corromper lo que sentimos.
+                    <br>
+                    Gracias por estos tres meses de limpieza, de luz y de un disco duro lleno de recuerdos nuevos que apenas comienzan a escribirse. Te quiero, no solo por lo que somos hoy, sino por todo lo que nuestro sistema es capaz de crear de aquí al infinito.
+                    <br>
+                    
+                    
+                </p>
+                <p style="text-align: right; font-weight: bold; margin-top: 20px;">— Con amor, Tu Lobito Erick</p>
+            </div>
+        </div>
+    </div>
+
+    <audio id="bgMusic" loop>
+        <source src="musica.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        function checkPassword() {
+            const pass = document.getElementById('passwordField').value;
+            const correctPass = "lobita"; // CAMBIA TU CLAVE AQUÍ
+
+            if (pass === correctPass) {
+                document.getElementById('login-screen').style.opacity = '0';
+                setTimeout(() => {
+                    document.getElementById('login-screen').style.display = 'none';
+                }, 1000);
+
+                const main = document.getElementById('main-content');
+                main.style.visibility = 'visible';
+                main.style.opacity = '1';
+
+                const music = document.getElementById('bgMusic');
+                music.play().catch(e => console.log("Audio listo"));
+
+                setInterval(createHeart, 400);
+            } else {
+                document.getElementById('error-msg').innerText = "Clave incorrecta";
+            }
+        }
+
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.bottom = "-5vh";
+            heart.style.fontSize = (Math.random() * 20 + 10) + 'px';
+            heart.style.animationDuration = (Math.random() * 3 + 2) + 's';
+            document.body.appendChild(heart);
+            setTimeout(() => { heart.remove(); }, 5000);
+        }
+    </script>
+</body>
+</html>
